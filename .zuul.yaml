@@ -1,8 +1,22 @@
 - job:
+    name: ansible-collection-containers-ansible-lint
+    parent: ansible-lint
+    required-projects: &containers_collection_projects
+      - ansible-collections/ansible.posix
+      - ansible-collections/community.general
+      - ansible-collections/community.library_inventory_filtering
+
+- job:
+    name: ansible-collection-containers-ansible-test
+    parent: ansible-test
+    required-projects: *containers_collection_projects
+
+- job:
     name: ansible-collection-containers-molecule
     parent: molecule
     abstract: true
     nodeset: debian-trixie
+    required-projects: *containers_collection_projects
 
 - job:
     name: ansible-collection-containers-molecule-containerd
@@ -194,7 +208,8 @@
         - ansible-collection-containers-molecule-nerdctl-ubuntu-focal
         - ansible-collection-containers-molecule-nerdctl-ubuntu-jammy
         - ansible-collection-containers-molecule-nerdctl-ubuntu-noble
-        - ansible-test
+        - ansible-collection-containers-ansible-lint
+        - ansible-collection-containers-ansible-test
         - pre-commit
     gate:
       jobs:
@@ -223,5 +238,6 @@
         - ansible-collection-containers-molecule-nerdctl-ubuntu-focal
         - ansible-collection-containers-molecule-nerdctl-ubuntu-jammy
         - ansible-collection-containers-molecule-nerdctl-ubuntu-noble
-        - ansible-test
+        - ansible-collection-containers-ansible-lint
+        - ansible-collection-containers-ansible-test
         - pre-commit
